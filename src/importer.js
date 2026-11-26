@@ -1,7 +1,7 @@
 // Imports made in the app: a recipe page (its schema.org Recipe data, or the page text read by Workers AI)
 // and a photo of a cookbook page or recipe card (read by Workers AI). Through the Claude connector,
 // Claude reads links and photos itself and only falls back to readPage when it can't open a page.
-import { BROWSER_UA, validUrl } from './recipes.js';
+import { BROWSER_UA, validUrl, isBatch } from './recipes.js';
 import { fail } from './util.js';
 
 const MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
@@ -104,8 +104,7 @@ function fromSchema(ld, base) {
   const yields = [].concat(ld.recipeYield || []).map((y) => clean(String(y)));
   const yieldText = yields.sort((a, b) => b.length - a.length)[0] || null;
   // "4 dozen cookies" is a batch, not 4 servings; "Serves 4", "4 servings" and "Makes 16" are servings.
-  const batch = yieldText && !/serv|people|person|portion/i.test(yieldText) && /[a-z]{3,}/i.test(yieldText.replace(/makes|yields?|about|approx\.?|approximately/gi, ''));
-  const servings = batch ? null : yields.map((y) => parseFloat(y)).find((n) => n > 0) || null;
+  const servings = isBatch(yieldText) ? null : yields.map((y) => parseFloat(y)).find((n) => n > 0) || null;
   const tags = [...[].concat(ld.recipeCategory || []), ...[].concat(ld.recipeCuisine || [])]
     .flatMap((t) => String(t).split(','))
     .map((t) => clean(t).toLowerCase())

@@ -1,5 +1,5 @@
 // Network-first service worker: always try the latest build, fall back to cache offline.
-const VERSION = '20261126091744';
+const VERSION = '20261126100446';
 const CACHE = `mise-${VERSION}`;
 
 self.addEventListener('install', () => self.skipWaiting());

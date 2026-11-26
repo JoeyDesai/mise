@@ -46,7 +46,7 @@ export async function recipeView(root, id, params) {
       r.prep_min ? `<div><span>Prep</span><span>${minutes(r.prep_min)}</span></div>` : '',
       r.cook_min ? `<div><span>Cook</span><span>${minutes(r.cook_min)}</span></div>` : '',
       r.total_min ? `<div><span>Total</span><span>${minutes(r.total_min)}</span></div>` : '',
-      r.yield_text ? `<div><span>Makes</span><span>${esc(r.yield_text)}</span></div>` : r.servings ? `<div><span>Serves</span><span>${servingsText(r.servings)}</span></div>` : '',
+      r.yield_text ? `<div><span>Makes</span><span>${esc(r.yield_text.replace(/^makes\s+/i, ''))}</span></div>` : r.servings ? `<div><span>Serves</span><span>${servingsText(r.servings)}</span></div>` : '',
     ].join('');
     const banner = params.get('imported') ? `<div class="banner">${icon('check')}<div class="grow">${params.get('imported') === 'photo'
       ? 'Read from your photo. Check the amounts against the page (Original page, at the bottom).'

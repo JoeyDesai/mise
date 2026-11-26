@@ -80,7 +80,7 @@ export async function cookView(root, id) {
       const opts = [[0.5, 'Half'], [1, 'As written'], [2, 'Double'], [3, 'Triple']];
       inner.innerHTML = `<div class="serve">
         <h1>${known ? 'How many are you feeding?' : 'How big a batch?'}</h1>
-        <p class="as-written">${known ? `As written it serves ${servingsText(r.servings)}${r.yield_text ? ` (${esc(r.yield_text)})` : ''}.` : r.yield_text ? `As written it makes ${esc(r.yield_text)}.` : 'Everything scales with it.'}</p>
+        <p class="as-written">${known ? `As written it serves ${servingsText(r.servings)}${r.yield_text ? ` (${esc(r.yield_text)})` : ''}.` : r.yield_text ? `As written it makes ${esc(r.yield_text.replace(/^makes\s+/i, ''))}.` : 'Everything scales with it.'}</p>
         <div class="big-stepper">
           <button data-step="-1" aria-label="Fewer">${icon('minus')}</button>
           <output>${big}<small>${known ? (r.servings * s.factor === 1 ? 'serving' : 'servings') : 'batch'}${r.yield_text && s.factor !== 1 ? ` · ${esc(scaledYield(r.yield_text, s.factor))}` : ''}</small></output>

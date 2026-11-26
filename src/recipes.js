@@ -69,9 +69,12 @@ export function fields(b) {
   if ('steps' in b) f.steps = JSON.stringify(lines(b.steps, { steps: true }));
   if ('tags' in b) f.tags = JSON.stringify(tagList(b.tags));
   if ('favorite' in b) f.favorite = b.favorite ? 1 : 0;
-  if (f.servings == null && 'yield_text' in b && !('servings' in b && b.servings)) f.servings = pos(servingsOf(b.yield_text || ''));
+  if (f.servings == null && 'yield_text' in b && !('servings' in b && b.servings) && !isBatch(b.yield_text)) f.servings = pos(servingsOf(b.yield_text || ''));
   return f;
 }
+
+// "Makes 24 cookies" or "One 9-inch loaf" is a batch, not servings; "Serves 4", "4 servings" and "Makes 16" are servings.
+export const isBatch = (y) => !!y && !/serv|people|person|portion/i.test(y) && /[a-z]{3,}/i.test(String(y).replace(/makes|yields?|about|approx\.?|approximately/gi, ''));
 
 const LIST_SQL = `SELECT r.*, p.name AS added_by_name,
     (SELECT COUNT(*) FROM cooks c WHERE c.recipe_id = r.id) AS cooked_count,

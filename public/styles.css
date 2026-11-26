@@ -135,6 +135,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01e
 .ways { display: grid; gap: 12px; margin: 24px 0; }
 .way { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding: 18px; border: 1px solid var(--line); background: var(--card); border-radius: var(--r); text-align: left; width: 100%; }
 .way:hover { border-color: var(--ink2); }
+a.way { text-decoration: none; color: inherit; }
 .way > .icon { width: 44px; height: 44px; padding: 10px; color: var(--accent); background: var(--accent-soft); border-radius: var(--r); }
 .way b { display: block; font-family: var(--serif); font-size: 20px; font-weight: 400; margin-bottom: 2px; }
 .way span { color: var(--ink2); font-size: 14px; }
