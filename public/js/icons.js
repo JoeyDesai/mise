@@ -1,5 +1,5 @@
 // Inline SVG icons (Lucide-style strokes) and the Mise mark: a bowl with its ingredients laid out above it.
-export const MARK = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15.5h26a13 11 0 0 1-26 0z"/><circle cx="9" cy="9.5" r="2.4"/><circle cx="16" cy="7.5" r="2.4"/><circle cx="23" cy="9.5" r="2.4"/></svg>';
+export const MARK = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="bowl" d="M3 15.5h26a13 11 0 0 1-26 0z"/><circle class="a" cx="9" cy="9.5" r="2.6"/><circle class="b" cx="16" cy="7.5" r="2.6"/><circle class="c" cx="23" cy="9.5" r="2.6"/></svg>';
 
 const PATHS = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',

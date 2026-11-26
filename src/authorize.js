@@ -17,22 +17,22 @@ function page(body, status = 200, headers = new Headers()) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Connect to Mise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <style>
   .auth { max-width: 440px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 32px) 16px 40px; }
   .auth .brand { margin-bottom: 32px; }
-  .auth h1 { font-family: var(--serif); font-size: 32px; line-height: 1.1; margin: 0 0 10px; font-weight: 500; }
+  .auth h1 { font-family: var(--serif); font-size: 32px; line-height: 1.1; margin: 0 0 10px; font-weight: 400; }
   .auth p { color: var(--ink2); margin: 0 0 18px; }
   .who { display: grid; gap: 8px; margin: 0 0 18px; }
   .who label { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; background: var(--card); }
   .who input { accent-color: var(--accent); width: 18px; height: 18px; }
-  .who label:has(input:checked) { border-color: var(--ink); }
+  .who label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
   .auth .row { display: flex; gap: 10px; margin-top: 20px; }
   .auth .row .btn { flex: 1; justify-content: center; }
   .auth .small { font-size: 13px; color: var(--muted); margin-top: 18px; }
   .auth .error { color: var(--danger); margin: 0 0 14px; }
-</style></head><body><main class="auth"><div class="brand">${MARK}<span>Mise</span></div>${body}</main></body></html>`, { status, headers });
+</style></head><body><div class="gingham"></div><main class="auth"><div class="brand">${MARK}<span>Mise</span></div>${body}</main></body></html>`, { status, headers });
 }
 
 const message = (text) => page(`<h1>Can't connect</h1><p>${esc(text)}</p><p class="small">Close this window and add the connector again.</p>`, 400);
