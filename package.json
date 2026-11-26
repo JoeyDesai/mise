@@ -11,5 +11,11 @@
   },
   "dependencies": {
     "@cloudflare/workers-oauth-provider": "^1.2.4"
+  },
+  "license": "MIT",
+  "description": "A household recipe book that cooks along with you. Cloudflare Worker + D1 + R2 + Workers AI, with a Claude connector.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JoeyDesai/mise.git"
   }
 }
