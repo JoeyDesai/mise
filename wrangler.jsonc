@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mise",
+  "account_id": "2e1f77141eea674e296f8cd6b1738556",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/img/*", "/mcp", "/mcp/*", "/authorize", "/oauth/*", "/.well-known/*"] },
+  // Keep the request host as localhost under `wrangler dev` (OAuth metadata must match it).
+  "dev": { "host": "localhost:8788" },
+  "observability": { "enabled": true },
+  "routes": [{ "pattern": "mise.ridgelineva.com", "custom_domain": true }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "mise", "database_id": "f8a5f77f-fb9b-4f01-94cc-c488353e146c", "migrations_dir": "./migrations" }
+  ],
+  // Recipe photos and the cookbook pages they were read from.
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "mise-photos" }],
+  // OAuth grants and tokens for the Claude connector (hashed; props encrypted).
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "36c385741d2a4af1a8957df975508f19" }],
+  // Reads recipe pages and photos for imports made in the app (Claude does its own reading through the connector).
+  "ai": { "binding": "AI" },
+  // Big photos from recipe sites are scaled down once, when they're saved.
+  "images": { "binding": "IMAGES" },
+  "triggers": { "crons": ["17 4 * * *"] },
+  // Mise's own origin: the only Origin the API takes writes from (.dev.vars sets the local one).
+  "vars": { "APP_URL": "https://mise.ridgelineva.com" }
+}
