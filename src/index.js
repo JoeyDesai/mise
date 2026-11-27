@@ -18,7 +18,7 @@ const app = {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === '/authorize') return authorize(req, env);
-    if (url.pathname.startsWith('/img/')) return photo(env, url);
+    if (/^\/img\/(image|scan)\//.test(url.pathname)) return photo(env, url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     try {
       return await route(req, env, ctx, url);
