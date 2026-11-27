@@ -79,9 +79,23 @@ async function start() {
   }
   route();
   if (!store.me.offline) {
-    refresh().then(() => window.dispatchEvent(new Event('mise:book'))).catch((e) => { if (e instanceof SignedOut) start(); });
+    pull().catch((e) => { if (e instanceof SignedOut) start(); });
   }
 }
+
+// Fetch the book again, so recipes Claude saved show up without closing the app.
+let pulledAt = 0;
+export async function pull() {
+  pulledAt = Date.now();
+  await refresh();
+  window.dispatchEvent(new Event('mise:book'));
+}
+
+// A home-screen app is resumed, not reopened, so pull again when it comes back after a while.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !store.me || store.me.offline || Date.now() - pulledAt < 30_000) return;
+  pull().catch((e) => { if (e instanceof SignedOut) start(); });
+});
 
 window.addEventListener('hashchange', route);
 mountFloating();

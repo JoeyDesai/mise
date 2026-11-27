@@ -34,6 +34,9 @@ export function ingredientList(r, f) {
 
 export const stepHtml = (text, f) => scaleStep(text, f).map((p) => (p.scaled ? `<mark class="q">${esc(p.text)}</mark>` : esc(p.text))).join('');
 
+const ingredientsHead = (f) => `Ingredients ${f !== 1 ? `<small>scaled ×${servingsText(f)}</small>` : ''}`;
+const stepList = (r, f) => r.steps.map((l) => (l.section ? `<li class="sec">${esc(l.section)}</li>` : `<li><span>${stepHtml(l.text, f)}</span></li>`)).join('');
+
 export async function recipeView(root, id, params) {
   let r = byId(id);
   if (!r) r = put(await api(`/api/recipes/${id}`));
@@ -71,8 +74,8 @@ export async function recipeView(root, id, params) {
         <button class="iconbtn" id="del" aria-label="Delete" title="Delete">${icon('trash')}</button>
       </div>
       <div class="r-body">
-        <section><h2>Ingredients ${f !== 1 ? `<small>scaled ×${servingsText(f)}</small>` : ''}</h2><ul class="ings">${ingredientList(r, f)}</ul></section>
-        <section><h2>Method</h2><ol class="steps">${r.steps.map((l) => (l.section ? `<li class="sec">${esc(l.section)}</li>` : `<li><span>${stepHtml(l.text, f)}</span></li>`)).join('')}</ol>
+        <section><h2 class="ings-h">${ingredientsHead(f)}</h2><ul class="ings">${ingredientList(r, f)}</ul></section>
+        <section><h2>Method</h2><ol class="steps">${stepList(r, f)}</ol>
           ${r.notes ? `<div class="notes"><span class="eyebrow">Notes</span>${esc(r.notes)}</div>` : ''}</section>
       </div>
       <div class="r-foot">
@@ -81,10 +84,14 @@ export async function recipeView(root, id, params) {
         ${r.scan ? `<button class="textbtn" id="scan">${icon('page')} Original page</button>` : ''}
       </div></main>`;
 
+    // Only the amounts change, so a quick run of taps never waits on the whole page (photo included) redrawing.
     root.querySelectorAll('[data-scale]').forEach((b) => b.addEventListener('click', () => {
       f = stepScale(r, f, +b.dataset.scale);
       scales.set(r.id, f);
-      draw();
+      $('.stepper output', root).innerHTML = scaleLabel(r, f);
+      $('.ings-h', root).innerHTML = ingredientsHead(f);
+      $('.ings', root).innerHTML = ingredientList(r, f);
+      $('.steps', root).innerHTML = stepList(r, f);
     }));
     $('#fav').addEventListener('click', async () => {
       r = put(await api(`/api/recipes/${r.id}`, { method: 'PATCH', body: { favorite: !r.favorite } }));

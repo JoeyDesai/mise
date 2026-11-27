@@ -1,10 +1,10 @@
 // The book: search, filter by tag or source, sort, and the recipe cards.
 import { store, pref } from './store.js';
-import { esc, $, $$ } from './ui.js';
+import { esc, $, $$, toast } from './ui.js';
 import { searchRecipes } from './search.js';
 import { minutes } from './kitchen.js';
 import { icon } from './icons.js';
-import { topbar } from './app.js';
+import { topbar, pull } from './app.js';
 import { activeCook } from './cook.js';
 
 const state = { q: '', tag: '', source: '', sort: pref('sort') || 'new' };
@@ -57,14 +57,29 @@ const empty = () => `<div class="empty">
 export async function library(root) {
   root.innerHTML = `${topbar()}<main class="view wrap">
     <div id="resume"></div>
+    <div class="lib-head"><h1>The book</h1><span class="count" id="count"></span>
+      <button class="iconbtn" id="pull" aria-label="Check for new recipes" title="Check for new recipes">${icon('refresh')}</button></div>
     <div id="book"></div></main>`;
+  $('#pull').addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    if (b.classList.contains('busy')) return;
+    const before = new Set(store.recipes.map((r) => r.id));
+    b.classList.add('busy');
+    try {
+      await pull();
+      const added = store.recipes.filter((r) => !before.has(r.id)).length;
+      toast(added ? `${added} new ${added === 1 ? 'recipe' : 'recipes'}` : 'Up to date');
+    } catch (err) {
+      toast(err.message || 'Could not reach Mise');
+    } finally { b.classList.remove('busy'); }
+  });
   const resume = activeCook();
   if (resume) {
     $('#resume').innerHTML = `<div class="resume"><div class="grow"><span class="eyebrow">Cooking now</span><br><b>${esc(resume.title)}</b> <span class="muted">· step ${resume.step + 1} of ${resume.total}</span></div>
       <a class="btn primary" href="#cook/${resume.id}">Resume</a></div>`;
   }
   const draw = () => {
-    if (!store.recipes.length) { $('#book').innerHTML = empty(); return; }
+    if (!store.recipes.length) { $('#count').textContent = ''; $('#book').innerHTML = empty(); return; }
     if (!$('#q')) shell();
     results();
   };
@@ -75,7 +90,6 @@ export async function library(root) {
 
 function shell() {
   $('#book').innerHTML = `
-    <div class="lib-head"><h1>The book</h1><span class="count" id="count"></span></div>
     <div class="searchbox">${icon('search')}<input id="q" type="search" placeholder="Search titles, ingredients, sources, tags" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search">
       <button class="iconbtn clear" id="clear" aria-label="Clear search" ${state.q ? '' : 'hidden'}>${icon('x')}</button></div>
     <div class="controls">
